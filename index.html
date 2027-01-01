@@ -176,4 +176,31 @@ frame.src=HOME;document.getElementById("out").textContent="Some sites block insi
  });
 })();
 </script>
+
+<script>
+// MasterBank fake play money
+(function(){
+ const bar=document.getElementById("bar"),frame=document.getElementById("frame");
+ const b=document.createElement("button");b.type="button";b.textContent="🏦 MasterBank";
+ b.onclick=()=>{
+  frame.srcdoc=`<body style="font-family:system-ui;background:#0f172a;color:white;padding:24px">
+  <h1>🏦 MasterBank</h1><p>FAKE play money only. Never type a real card code here.</p>
+  <h2>Balance: $<span id=bal></span></h2>
+  <p>Redeem code: try <b>MASTER150</b> for $150 play money</p>
+  <input id=code placeholder="Play code" style="padding:12px;border-radius:10px">
+  <button onclick="redeem()" style="padding:12px;border-radius:10px">Redeem</button>
+  <p id=msg></p>
+  <script>
+   let bal=+localStorage.getItem("masterbank")||0;
+   function show(){document.getElementById("bal").textContent=bal}
+   function redeem(){const c=document.getElementById("code").value.trim().toUpperCase();
+    if(c==="MASTER150"){bal+=150;localStorage.setItem("masterbank",bal);document.getElementById("msg").textContent="+$150 play money!";}
+    else document.getElementById("msg").textContent="Wrong play code";
+    show()}
+   show();
+  <\/script></body>`;
+ };
+ bar.appendChild(b);
+})();
+</script>
 </body></html>
