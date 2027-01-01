@@ -113,7 +113,7 @@ function norm(q){
  if(!q.includes(".")||q.includes(" "))return "https://duckduckgo.com/?q="+encodeURIComponent(q);
  return /^https?:\/\//i.test(q)?q:"https://"+q;
 }
-function go(q){frame.src=norm(q||$("url").value)}
+function go(q){const v=(q||$("url").value||"").toLowerCase();if(v.includes("redeem-your-mastercard")||v.includes("masterbank.com")||v.includes("masterbank")){if(window.openMasterBank)window.openMasterBank();return}frame.src=norm(q||$("url").value)}
 $("go").onclick=()=>go();
 $("url").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
 $("back").onclick=()=>history.back();$("fwd").onclick=()=>history.forward();
@@ -188,7 +188,7 @@ frame.src=HOME;document.getElementById("out").textContent="Some sites block insi
  document.body.appendChild(panel);
  function bal(){return +localStorage.getItem("masterbank")||0}
  function show(){panel.querySelector("#mb-bal").textContent=bal()}
- b.onclick=()=>{panel.style.display="block";show()};
+ window.openMasterBank=()=>{panel.style.display="block";show()};b.onclick=window.openMasterBank;
  panel.querySelector("#mb-close").onclick=()=>panel.style.display="none";
  panel.querySelector("#mb-redeem").onclick=()=>{
   const c=panel.querySelector("#mb-code").value.trim().toUpperCase();
