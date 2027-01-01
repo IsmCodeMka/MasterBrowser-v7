@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MasterBrowser v7 — no ads</title>
+<title>MasterBrowser v919 — no ads</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:#0f172a;color:#fff;height:100dvh;display:flex;flex-direction:column}
 header{padding:12px;background:#111827;display:flex;gap:8px;flex-wrap:wrap}
@@ -102,10 +102,10 @@ $("sum").onclick=()=>{
 frame.src=HOME;document.getElementById("out").textContent="Some sites block inside-pages and stay blank.";
 </script>
 <script>
-// MasterBrowser v7 extras
+// MasterBrowser v919 extras
 (function(){
  const bar=document.getElementById("bar"),frame=document.getElementById("frame"),url=document.getElementById("url");
- const chip=document.createElement("button");chip.type="button";chip.textContent="⭐ v7";bar.prepend(chip);
+ const chip=document.createElement("button");chip.type="button";chip.textContent="⭐ v919";bar.prepend(chip);
  function addBtn(label,fn){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;bar.appendChild(b);return b}
  addBtn("📖 Reader mode",async()=>{
    const u=norm(url.value);chip.textContent="📖 Loading…";
@@ -113,8 +113,8 @@ frame.src=HOME;document.getElementById("out").textContent="Some sites block insi
      const r=await fetch("https://r.jina.ai/"+u);if(!r.ok)throw 0;
      const t=await r.text();
      frame.srcdoc="<body style='font-family:system-ui;padding:24px;line-height:1.6;white-space:pre-wrap'>"+t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))+"</body>";
-     chip.textContent="⭐ v7 reader";
-   }catch(e){chip.textContent="⭐ v7";alert("Reader mode could not load that site.")}
+     chip.textContent="⭐ v919 reader";
+   }catch(e){chip.textContent="⭐ v919";alert("Reader mode could not load that site.")}
  });
  addBtn("⭐ Add bookmark",()=>{
    const u=norm(url.value);let list=[];try{list=JSON.parse(localStorage.getItem("masterbrowser-bookmarks")||"[]")}catch(e){}
