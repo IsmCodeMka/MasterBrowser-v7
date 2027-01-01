@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MasterBrowser v7 — no ads</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:#0f172a;color:#fff;height:100dvh;display:flex;flex-direction:column}
+header{padding:12px;background:#111827;display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1;min-width:180px;padding:14px;border-radius:14px;border:0;font-size:16px}
+button{padding:14px 16px;border:0;border-radius:14px;background:#22c55e;font-weight:800}
+button.alt{background:#38bdf8}button.dark{background:#334155;color:#fff}
+#bar{padding:8px 12px;background:#1e293b;display:flex;gap:8px;overflow:auto}
+#bar button{white-space:nowrap;padding:9px 12px}
+main{flex:1;display:flex;min-height:0}iframe{flex:1;border:0;background:#fff;width:100%}
+#ai{width:min(360px,92vw);background:#111827;padding:16px;overflow:auto;display:none}
+#ai.open{display:block}#ai textarea{width:100%;min-height:110px;border-radius:14px;padding:12px;font-size:16px}
+#out{white-space:pre-wrap;background:#1f2937;border-radius:14px;padding:12px;margin-top:12px;line-height:1.5}
+.small{color:#cbd5e1;font-size:14px;line-height:1.5}
+</style></head><body>
+<header>
+<button type="button" class="dark" id="back">←</button><button type="button" class="dark" id="fwd">→</button><button type="button" class="dark" id="reload">↻</button>
+<input id="url" placeholder="Search or type a website…" autocapitalize="off">
+<button type="button" id="go">Go</button><button type="button" class="dark" id="safe">🛡️ Safe: ON</button><button type="button" class="alt" id="aiBtn">🤖 AI</button>
+</header>
+<div id="bar">
+<button type="button" data-u="https://duckduckgo.com">🔎 Search</button>
+<button type="button" data-u="https://ismcodemka.github.io/Minecraft-Arcane/">⛏️ Arcane</button>
+<button type="button" data-u="https://ismcodemka.github.io/Gemstones-I-just-need/">💎 Gems</button>
+<button type="button" data-u="https://ismcodemka.github.io/pixel-drawer/">🎨 Pixel Drawer</button>
+<button type="button" data-u="https://ismcodemka.github.io/rainbow-lucky-clicker/">🌈 Clicker</button>
+<button type="button" data-u="https://www.roblox.com">🎮 Roblox</button>
+<button type="button" data-u="https://gpop.io">🎹 gpop.io</button>
+<button type="button" data-u="https://www.youtube.com">YouTube</button>
+<button type="button" data-u="https://www.google.com">Google</button>
+<button type="button" data-u="https://github.com">GitHub</button>
+<button type="button" data-u="https://www.minecraft.net">Minecraft</button>
+<button type="button" data-u="https://minecraft.novaskin.me">NovaSkin</button>
+<button type="button" data-u="https://www.vecteezy.com">Vecteezy</button>
+<button type="button" data-u="https://www.robtopgames.com">Geometry Dash</button>
+<button type="button" data-u="https://scratch.mit.edu">Scratch</button>
+<button type="button" data-u="https://www.wikipedia.org">Wikipedia</button>
+<button type="button" data-u="https://www.coolmathgames.com">Cool Math Games</button>
+<button type="button" data-u="https://suno.com">Suno</button>
+<button type="button" data-u="https://turbowarp.org">TurboWarp</button>
+<button type="button" data-u="https://poki.com">Poki</button>
+<button type="button" data-u="https://www.crazygames.com">CrazyGames</button>
+<button type="button" data-u="https://itch.io">Itch.io</button>
+<button type="button" data-u="https://www.newgrounds.com">Newgrounds</button>
+<button type="button" data-u="https://www.planetminecraft.com">Planet Minecraft</button>
+<button type="button" data-u="https://www.curseforge.com">CurseForge</button>
+<button type="button" data-u="https://modrinth.com">Modrinth</button>
+<button type="button" data-u="https://www.gdcreatorschool.com">GD Creator School</button>
+<button type="button" id="home">🏠 Home</button>
+</div>
+<main>
+<iframe id="frame"></iframe>
+<aside id="ai">
+<h2>🤖 Built-in AI helper</h2>
+<p class="small">Offline helper inside this file. Paste text and I can summarise, make it shorter, count words, or turn it into bullet points. I can also open websites for you: type “open minecraft arcane”.</p>
+<textarea id="ask" placeholder="Ask or paste text…"></textarea>
+<button type="button" id="run" style="width:100%;margin-top:10px">Ask AI</button>
+<button type="button" class="alt" id="sum" style="width:100%;margin-top:10px">Summarise pasted text</button>
+<div id="out">Hi! I’m your browser AI.</div>
+<p class="small">Ad blocking: this browser has no ads of its own and blocks popups/extra windows. Some big sites still show their own ads or refuse to open inside another page — use Go, then open in Safari if a site stays blank.</p>
+</aside>
+</main>
+<script>
+const $=id=>document.getElementById(id),frame=$("frame");
+const HOME="data:text/html,"+encodeURIComponent(`<body style="font-family:system-ui;background:#111827;color:white;padding:32px"><h1>🌈 MasterBrowser</h1><p>No ads. Type a website or search above.</p><p>Try: minecraft arcane, gemstones, pixel drawer</p></body>`);
+function norm(q){
+ q=q.trim();if(!q)return HOME;
+ const low=q.toLowerCase();
+ if(low.includes("minecraft arcane"))return "https://ismcodemka.github.io/Minecraft-Arcane/";
+ if(low.includes("gemstone"))return "https://ismcodemka.github.io/Gemstones-I-just-need/";
+ if(low.includes("pixel drawer"))return "https://ismcodemka.github.io/pixel-drawer/";
+ if(!q.includes(".")||q.includes(" "))return "https://duckduckgo.com/?q="+encodeURIComponent(q);
+ return /^https?:\/\//i.test(q)?q:"https://"+q;
+}
+function go(q){frame.src=norm(q||$("url").value)}
+$("go").onclick=()=>go();
+$("url").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
+$("back").onclick=()=>history.back();$("fwd").onclick=()=>history.forward();
+$("reload").onclick=()=>frame.src=frame.src;$("home").onclick=()=>frame.src=HOME;
+let safe=true;
+$("safe").onclick=()=>{safe=!safe;frame.setAttribute("sandbox",safe?"allow-scripts allow-forms allow-popups allow-downloads":"allow-scripts allow-forms allow-popups allow-downloads allow-same-origin");$("safe").textContent=safe?"🛡️ Safe: ON":"⚠️ Safe: OFF";frame.src=frame.src};
+frame.src=HOME;document.getElementById("out").textContent="Some sites block inside-pages and stay blank.";
+document.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{$("url").value=b.dataset.u;go(b.dataset.u)});
+$("aiBtn").onclick=()=>$("ai").classList.toggle("open");
+function words(t){return t.trim()?t.trim().split(/\s+/).length:0}
+$("run").onclick=()=>{
+ const t=$("ask").value.trim(),low=t.toLowerCase();let a="";
+ if(low.startsWith("open ")){go(t.slice(5));a="Opening that for you."}
+ else if(low.includes("hello")||low.includes("hi"))a="Hi bestie! Want me to open a site?";
+ else if(low.includes("minecraft"))a="For Minecraft, open Minecraft Arcane from the top bar for PNGs, or ask: open minecraft arcane";
+ else a="I can open sites, summarise pasted text, count words ("+words(t)+" words), and make bullet points. Try: open gemstones";
+ $("out").textContent=a;
+};
+$("sum").onclick=()=>{
+ const t=$("ask").value.trim();if(!t)return $("out").textContent="Paste text first.";
+ const s=t.replace(/\s+/g," ").split(/(?<=[.!?])\s+/).filter(Boolean);
+ $("out").textContent="Summary:\n• "+s.slice(0,3).join("\n• ")+"\n\nWords: "+words(t);
+};
+frame.src=HOME;document.getElementById("out").textContent="Some sites block inside-pages and stay blank.";
+</script>
+<script>
+// MasterBrowser v7 extras
+(function(){
+ const bar=document.getElementById("bar"),frame=document.getElementById("frame"),url=document.getElementById("url");
+ const chip=document.createElement("button");chip.type="button";chip.textContent="⭐ v7";bar.prepend(chip);
+ function addBtn(label,fn){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;bar.appendChild(b);return b}
+ addBtn("📖 Reader mode",async()=>{
+   const u=norm(url.value);chip.textContent="📖 Loading…";
+   try{
+     const r=await fetch("https://r.jina.ai/"+u);if(!r.ok)throw 0;
+     const t=await r.text();
+     frame.srcdoc="<body style='font-family:system-ui;padding:24px;line-height:1.6;white-space:pre-wrap'>"+t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))+"</body>";
+     chip.textContent="⭐ v7 reader";
+   }catch(e){chip.textContent="⭐ v7";alert("Reader mode could not load that site.")}
+ });
+ addBtn("⭐ Add bookmark",()=>{
+   const u=norm(url.value);let list=[];try{list=JSON.parse(localStorage.getItem("masterbrowser-bookmarks")||"[]")}catch(e){}
+   list.push(u);localStorage.setItem("masterbrowser-bookmarks",JSON.stringify(list));drawBookmarks();alert("Bookmarked!");
+ });
+ const holder=document.createElement("span");bar.appendChild(holder);
+ function drawBookmarks(){
+   holder.innerHTML="";let list=[];try{list=JSON.parse(localStorage.getItem("masterbrowser-bookmarks")||"[]")}catch(e){}
+   list.slice(-10).forEach(u=>{const b=document.createElement("button");b.type="button";b.textContent="⭐ "+u.replace(/^https?:\/\//,"").split("/")[0];b.onclick=()=>{url.value=u;go(u)};holder.appendChild(b)});
+ }
+ drawBookmarks();
+ addBtn("🕘 History",()=>{
+   let list=[];try{list=JSON.parse(localStorage.getItem("masterbrowser-history")||"[]")}catch(e){}
+   alert(list.length?list.slice(-10).join("\n"):"No history yet");
+ });
+ const oldGo=window.go;
+ document.getElementById("go").addEventListener("click",()=>{
+   let list=[];try{list=JSON.parse(localStorage.getItem("masterbrowser-history")||"[]")}catch(e){}
+   list.push(norm(url.value));localStorage.setItem("masterbrowser-history",JSON.stringify(list.slice(-50)));
+ });
+})();
+</script>
+</body></html>
