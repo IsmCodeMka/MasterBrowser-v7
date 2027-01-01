@@ -126,6 +126,7 @@ frame.src=HOME;document.getElementById("out").textContent="Some sites block insi
    list.slice(-10).forEach(u=>{const b=document.createElement("button");b.type="button";b.textContent="⭐ "+u.replace(/^https?:\/\//,"").split("/")[0];b.onclick=()=>{url.value=u;go(u)};holder.appendChild(b)});
  }
  drawBookmarks();
+ addBtn("🚀 Main-page mode",()=>{location.href=norm(url.value)});
  addBtn("🕘 History",()=>{
    let list=[];try{list=JSON.parse(localStorage.getItem("masterbrowser-history")||"[]")}catch(e){}
    alert(list.length?list.slice(-10).join("\n"):"No history yet");
