@@ -202,4 +202,16 @@ frame.src=HOME;document.getElementById("out").textContent="Some sites block insi
  bar.appendChild(b);
 })();
 </script>
+
+<script>
+(function(){
+ const bar=document.getElementById("bar"),url=document.getElementById("url");
+ const b=document.createElement("button");b.type="button";b.textContent="🔗 Link-Checker";
+ const box=document.createElement("input");box.readOnly=true;box.placeholder="Current link";box.style.cssText="min-width:260px;padding:8px;border-radius:10px";
+ const c=document.createElement("button");c.type="button";c.textContent="Copy link";
+ b.onclick=()=>{box.value=url.value};
+ c.onclick=async()=>{box.value=url.value;try{await navigator.clipboard.writeText(box.value);c.textContent="Copied!"}catch(e){box.select();document.execCommand("copy");c.textContent="Copied!"}setTimeout(()=>c.textContent="Copy link",1200)};
+ bar.append(b,box,c);
+})();
+</script>
 </body></html>
