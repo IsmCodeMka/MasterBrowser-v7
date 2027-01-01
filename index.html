@@ -194,10 +194,11 @@ frame.src=HOME;document.getElementById("out").textContent="Some sites block insi
    let bal=+localStorage.getItem("masterbank")||0;
    function show(){document.getElementById("bal").textContent=bal}
    function redeem(){const c=document.getElementById("code").value.trim().toUpperCase();
-    if(c==="MASTER150"&&!localStorage.getItem("masterbank-used")){bal+=150;localStorage.setItem("masterbank",bal);localStorage.setItem("masterbank-used","1");document.getElementById("msg").textContent="+$150 play money!";}else if(c==="MASTER150"){document.getElementById("msg").textContent="Code already used (1-time only)";}
+    const codes={"MASTER150":150,"255A":55,"18VX9":150};
+    if(codes[c]&&!localStorage.getItem("masterbank-used-"+c)){bal+=codes[c];localStorage.setItem("masterbank",bal);localStorage.setItem("masterbank-used-"+c,"1");document.getElementById("msg").textContent="+"+codes[c]+" M$ play money!";}
+    else if(codes[c]){document.getElementById("msg").textContent="Code already used (1-time only)";}
     else document.getElementById("msg").textContent="Wrong play code";
-    show()}
-   show();
+    show();
   <\/script></body>`;
  };
  bar.appendChild(b);
