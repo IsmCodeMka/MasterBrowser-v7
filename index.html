@@ -180,26 +180,24 @@ frame.src=HOME;document.getElementById("out").textContent="Some sites block insi
 <script>
 // MasterBank fake play money
 (function(){
- const bar=document.getElementById("bar"),frame=document.getElementById("frame");
+ const bar=document.getElementById("bar");
  const b=document.createElement("button");b.type="button";b.textContent="🏦 MasterBank";
- b.onclick=()=>{
-  frame.srcdoc=`<body style="font-family:system-ui;background:#0f172a;color:white;padding:24px">
-  <h1>🏦 MasterBank</h1><p>FAKE play money only. Never type a real card code here.</p>
-  <h2>Balance: $<span id=bal></span></h2>
-  <p>Redeem code: try <b>MASTER150</b> for $150 play money</p>
-  <input id=code placeholder="Play code" style="padding:12px;border-radius:10px">
-  <button onclick="redeem()" style="padding:12px;border-radius:10px">Redeem</button>
-  <p id=msg></p>
-  <script>
-   let bal=+localStorage.getItem("masterbank")||0;
-   function show(){document.getElementById("bal").textContent=bal}
-   function redeem(){const c=document.getElementById("code").value.trim().toUpperCase();
-    const codes={"MASTER150":150,"255A":55,"18VX9":150};
-    if(codes[c]&&!localStorage.getItem("masterbank-used-"+c)){bal+=codes[c];localStorage.setItem("masterbank",bal);localStorage.setItem("masterbank-used-"+c,"1");document.getElementById("msg").textContent="+"+codes[c]+" M$ play money!";}
-    else if(codes[c]){document.getElementById("msg").textContent="Code already used (1-time only)";}
-    else document.getElementById("msg").textContent="Wrong play code";
-    show();
-  <\/script></body>`;
+ const panel=document.createElement("div");
+ panel.style.cssText="position:fixed;inset:60px 10px 10px;background:#0f172a;color:white;padding:24px;z-index:99;border-radius:18px;display:none;overflow:auto";
+ panel.innerHTML=`<h1>🏦 MasterBank</h1><p>FAKE play money only. Never type a real card code here.</p><h2>Balance: <span id="mb-bal"></span> M$</h2><input id="mb-code" placeholder="Play code" style="padding:12px;border-radius:10px"><button id="mb-redeem" style="padding:12px;border-radius:10px">Redeem</button> <button id="mb-close" style="padding:12px;border-radius:10px">Close</button><p id="mb-msg"></p>`;
+ document.body.appendChild(panel);
+ function bal(){return +localStorage.getItem("masterbank")||0}
+ function show(){panel.querySelector("#mb-bal").textContent=bal()}
+ b.onclick=()=>{panel.style.display="block";show()};
+ panel.querySelector("#mb-close").onclick=()=>panel.style.display="none";
+ panel.querySelector("#mb-redeem").onclick=()=>{
+  const c=panel.querySelector("#mb-code").value.trim().toUpperCase();
+  const codes={"MASTER150":150,"255A":55,"18VX9":150};
+  const msg=panel.querySelector("#mb-msg");
+  if(codes[c]&&!localStorage.getItem("masterbank-used-"+c)){localStorage.setItem("masterbank",bal()+codes[c]);localStorage.setItem("masterbank-used-"+c,"1");msg.textContent="+"+codes[c]+" M$ play money!";}
+  else if(codes[c])msg.textContent="Code already used (1-time only)";
+  else msg.textContent="Wrong play code";
+  show();
  };
  bar.appendChild(b);
 })();
