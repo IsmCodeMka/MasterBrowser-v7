@@ -183,11 +183,12 @@ frame.src=HOME;document.getElementById("out").textContent="Some sites block insi
  const b=document.createElement("button");b.type="button";b.textContent="🏦 MasterBank";
  const panel=document.createElement("div");
  panel.style.cssText="position:fixed;inset:60px 10px 10px;background:#0f172a;color:white;padding:24px;z-index:99;border-radius:18px;display:none;overflow:auto";
- panel.innerHTML=`<h1>🏦 MasterBank</h1><p>FAKE play money only. Never type a real card code here.</p><h2>Balance: <span id="mb-bal"></span> M$</h2><input id="mb-code" placeholder="Play code" style="padding:12px;border-radius:10px"><button id="mb-redeem" style="padding:12px;border-radius:10px">Redeem</button> <button id="mb-close" style="padding:12px;border-radius:10px">Close</button><p id="mb-msg"></p>`;
+ panel.innerHTML=`<h1>🏦 MasterBank</h1><p>FAKE play money only. Never type a real card code here.</p><h2>Balance: <span id="mb-bal"></span> M$</h2><input id="mb-code" placeholder="Play code" style="padding:12px;border-radius:10px"><button id="mb-redeem" style="padding:12px;border-radius:10px">Redeem</button> <button id="mb-reset" style="padding:12px;border-radius:10px">Reset M$0</button> <button id="mb-close" style="padding:12px;border-radius:10px">Close</button><p id="mb-msg"></p>`;
  document.body.appendChild(panel);
  function bal(){return +localStorage.getItem("masterbank")||0}
  function show(){panel.querySelector("#mb-bal").textContent=bal()}
  window.openMasterBank=()=>{panel.style.display="block";show()};b.onclick=window.openMasterBank;
+ panel.querySelector("#mb-reset").onclick=()=>{localStorage.removeItem("masterbank");Object.keys(localStorage).filter(k=>k.startsWith("masterbank-used")).forEach(k=>localStorage.removeItem(k));panel.querySelector("#mb-msg").textContent="Reset to M$0, codes work again";show()};
  panel.querySelector("#mb-close").onclick=()=>panel.style.display="none";
  panel.querySelector("#mb-redeem").onclick=()=>{
   const c=panel.querySelector("#mb-code").value.trim().toUpperCase();
